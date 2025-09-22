@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Invitación Especial</title>
+  <style>
+    body {
+      background-color: pink;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      text-align: center;
+      margin: 0;
+      padding: 20px;
+    }
+
+    h1 {
+      font-size: 2em;
+      margin-bottom: 20px;
+      color: #d6336c;
+    }
+
+    img {
+      width: 200px;
+      margin-bottom: 30px;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    button {
+      font-size: 1.5em;
+      padding: 15px 30px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+    }
+
+    .yes {
+      background-color: #28a745;
+      color: white;
+    }
+
+    .no {
+      background-color: #dc3545;
+      color: white;
+    }
+
+    #message {
+      margin-top: 30px;
+      font-size: 1.3em;
+      font-weight: bold;
+      color: #6a0572;
+    }
+  </style>
+</head>
+<body>
+  <h1>Me preguntaba si tal vez...<br> ¿Te gustaría ir a la feria conmigo?</h1>
+  <img src="https://i.ibb.co/2YjFWSw/cute-cats.png" alt="Gatos enamorados">
+  
+  <div class="buttons">
+    <button class="yes" onclick="sayYes()">Sí</button>
+    <button class="no" onclick="sayNo()">No</button>
+  </div>
+  
+  <p id="message"></p>
+
+  <script>
+    const mensajes = [
+      "No dejes que el miedo te detenga 💖",
+      "Confía en el destino, nos está dando una señal ✨",
+      "Confía en mí, será divertido 🎡",
+      "Di que sí, por favor 🥺",
+      "Nuestro momento perfecto nos espera 💕",
+      "Te prometo que no te arrepentirás 🌸"
+    ];
+
+    let noClicks = 0;
+
+    function sayNo() {
+      const mensaje = mensajes[noClicks % mensajes.length];
+      document.getElementById("message").innerText = mensaje;
+      noClicks++;
+    }
+
+    function sayYes() {
+      document.getElementById("message").innerText = "¡Sabía que dirías que sí! 💘";
+    }
+  </script>
+</body>
+</html>
